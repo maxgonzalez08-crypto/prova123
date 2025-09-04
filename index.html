@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanQuest - Financial Education Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="translations.js"></script>
+</head>
+<body>
+    <!-- Language Selection Modal -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content language-modal">
+            <div class="language-header">
+                <div class="language-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h2 data-translate="selectLanguage">Select your language</h2>
+                <p data-translate="languagePrompt">Choose your preferred language to continue</p>
+            </div>
+            <div class="language-options">
+                <button class="language-btn" data-lang="en">
+                    <span class="flag">🇺🇸</span>
+                    <span class="lang-name" data-translate="english">English</span>
+                </button>
+                <button class="language-btn" data-lang="es">
+                    <span class="flag">🇪🇸</span>
+                    <span class="lang-name" data-translate="spanish">Español</span>
+                </button>
+                <button class="language-btn" data-lang="ca">
+                    <span class="flag">🏴󠁥󠁳󠁣󠁴󠁿</span>
+                    <span class="lang-name" data-translate="catalan">Català</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <div class="welcome-icon">
+                <i class="fas fa-coins"></i>
+            </div>
+            <h2 data-translate="welcome">Welcome to FinanQuest!</h2>
+            <p data-translate="signInMessage">Sign in or create an account to begin your financial learning adventure</p>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h3 data-translate="login">Login</h3>
+                <form id="loginFormElement">
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="loginUsername" data-translate-placeholder="username" placeholder="Username" maxlength="20" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="loginPassword" data-translate-placeholder="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span data-translate="login">Login</span>
+                    </button>
+                </form>
+                <p class="auth-switch"><span data-translate="dontHaveAccount">Don't have an account?</span> <a href="#" id="switchToSignup" data-translate="signUpHere">Sign up here</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form" style="display: none;">
+                <h3 data-translate="createAccount">Create Account</h3>
+                <form id="signupFormElement">
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="signupUsername" data-translate-placeholder="chooseUsername" placeholder="Choose username" maxlength="20" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="signupPassword" data-translate-placeholder="choosePassword" placeholder="Choose password" minlength="6" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="confirmPassword" data-translate-placeholder="confirmPassword" placeholder="Confirm password" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-user-plus"></i>
+                        <span data-translate="createAccount">Create Account</span>
+                    </button>
+                </form>
+                <p class="auth-switch"><span data-translate="alreadyHaveAccount">Already have an account?</span> <a href="#" id="switchToLogin" data-translate="loginHere">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-coins"></i>
+            <span>FinanQuest</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" data-page="home" class="nav-link active"><i class="fas fa-home"></i> <span data-translate="home">Home</span></a>
+            <a href="#" data-page="budget" class="nav-link"><i class="fas fa-wallet"></i> <span data-translate="budget">Budget</span></a>
+            <a href="#" data-page="quizzes" class="nav-link"><i class="fas fa-brain"></i> <span data-translate="quizzes">Quizzes</span></a>
+            <a href="#" data-page="challenges" class="nav-link"><i class="fas fa-trophy"></i> <span data-translate="challenges">Challenges</span></a>
+            <a href="#" data-page="groups" class="nav-link"><i class="fas fa-users"></i> <span data-translate="myGroup">My Group</span></a>
+            <a href="#" data-page="profile" class="nav-link"><i class="fas fa-user"></i> <span data-translate="profile">Profile</span></a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="dashboard">
+                <div class="welcome-section">
+                    <h1><span data-translate="welcomeBackFull">Welcome back,</span> <span id="usernameDisplay"></span>!</h1>
+                    <div class="level-info">
+                        <div class="level-badge">Level <span id="currentLevel">1</span></div>
+                        <div class="xp-bar">
+                            <div class="xp-fill" id="xpBar"></div>
+                            <span class="xp-text"><span id="currentXP">0</span> / <span id="nextLevelXP">100</span> XP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-brain"></i>
+                        <h3 data-translate="quizzesCompleted">Quizzes Completed</h3>
+                        <span id="quizzesCompleted">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 data-translate="challengesCompleted">Challenges Completed</h3>
+                        <span id="challengesCompleted">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-medal"></i>
+                        <h3 data-translate="achievements">Achievements</h3>
+                        <span id="achievementsCount">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h3 data-translate="currentBalance">Current Balance</h3>
+                        <span id="currentBalance">€0.00</span>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h2 data-translate="recentAchievements">Recent Achievements</h2>
+                    <div id="achievementsList" class="achievements-list">
+                        <p class="no-achievements" data-translate="firstActionMessage">Complete your first action to earn achievements!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Page -->
+        <div id="budget" class="page">
+            <h1 data-translate="personalBudget">Personal Budget</h1>
+            <div class="budget-overview">
+                <div class="budget-card income">
+                    <h3 data-translate="totalIncome">Total Income</h3>
+                    <span id="totalIncome">€0.00</span>
+                </div>
+                <div class="budget-card expenses">
+                    <h3 data-translate="totalExpenses">Total Expenses</h3>
+                    <span id="totalExpenses">€0.00</span>
+                </div>
+                <div class="budget-card balance">
+                    <h3 data-translate="balance">Balance</h3>
+                    <span id="budgetBalance">€0.00</span>
+                </div>
+            </div>
+
+            <div class="budget-actions">
+                <button class="btn btn-success" id="addIncomeBtn">
+                    <i class="fas fa-plus"></i> <span data-translate="addIncome">Add Income</span>
+                </button>
+                <button class="btn btn-danger" id="addExpenseBtn">
+                    <i class="fas fa-minus"></i> <span data-translate="addExpense">Add Expense</span>
+                </button>
+            </div>
+
+            <div class="budget-charts">
+                <div class="chart-container">
+                    <h3 data-translate="expenseCategories">Expense Categories</h3>
+                    <canvas id="expenseChart" width="400" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 data-translate="incomeCategories">Income Categories</h3>
+                    <canvas id="incomeChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <div class="ai-assistant-section">
+                <h3 data-translate="aiFinancialAssistant">AI Financial Assistant</h3>
+                <div class="ai-chat-container">
+                    <div id="aiChatHistory" class="ai-chat-history">
+                        <div class="ai-message">
+                            <div class="ai-avatar">🤖</div>
+                            <div class="ai-content">
+                                <span data-translate="aiWelcomeMessage">Hello! I'm your financial assistant. I can analyze your expenses and income to provide personalized tips. Ask me anything about your finances!</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai-input-container">
+                        <input type="text" id="aiQuestionInput" data-translate-placeholder="askAIQuestion" placeholder="Ask me about your finances..." maxlength="500">
+                        <button id="aiSubmitBtn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="ai-suggestions">
+                        <p data-translate="suggestionQuestions">Try asking:</p>
+                        <button class="suggestion-btn" data-question="analyze-spending">💡 <span data-translate="analyzeSpending">Analyze my spending patterns</span></button>
+                        <button class="suggestion-btn" data-question="save-money">💰 <span data-translate="howToSave">How can I save more money?</span></button>
+                        <button class="suggestion-btn" data-question="budget-tips">📊 <span data-translate="budgetTips">Give me budget tips</span></button>
+                        <button class="suggestion-btn" id="clearChatBtn">🗑️ <span data-translate="clearChat">Clear Chat</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transactions-section">
+                <h3 data-translate="recentTransactions">Recent Transactions</h3>
+                <div id="transactionsList" class="transactions-list">
+                    <p class="no-transactions" data-translate="noTransactionsMessage">No transactions yet. Add your first income or expense!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quizzes Page -->
+        <div id="quizzes" class="page">
+            <h1 data-translate="financialQuizzes">Financial Quizzes</h1>
+            <div id="quizzesList" class="quizzes-list">
+                <!-- Quizzes will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Challenges Page -->
+        <div id="challenges" class="page">
+            <h1 data-translate="financialChallenges">Financial Challenges</h1>
+            <div id="challengesList" class="challenges-list">
+                <!-- Challenges will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Groups Page -->
+        <div id="groups" class="page">
+            <h1 data-translate="groupsClans">Groups & Clans</h1>
+            <div id="groupSection">
+                <div id="noGroupSection">
+                    <div class="group-actions">
+                        <button class="btn btn-primary" id="createGroupBtn" data-translate="createGroup">Create Group</button>
+                        <button class="btn btn-secondary" id="joinGroupBtn" data-translate="joinGroup">Join Group</button>
+                    </div>
+                </div>
+                <div id="groupDashboard" style="display: none;">
+                    <!-- Group dashboard content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <h1 data-translate="myProfile">My Profile</h1>
+            <div class="profile-content">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileUsername"></h2>
+                        <p><span data-translate="level">Level</span> <span id="profileLevel">1</span> <span data-translate="financialExplorerLevel">Financial Explorer</span></p>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-label" data-translate="totalXP">Total XP:</span>
+                        <span class="stat-value" id="profileXP">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-translate="quizzesCompleted">Quizzes Completed:</span>
+                        <span class="stat-value" id="profileQuizzes">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-translate="challengesCompleted">Challenges Completed:</span>
+                        <span class="stat-value" id="profileChallenges">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-translate="badgesEarned">Badges Earned:</span>
+                        <span class="stat-value" id="profileBadges">0</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <div class="language-selector-profile">
+                        <label for="profileLanguageSelect" data-translate="selectLanguage">Select Language:</label>
+                        <select id="profileLanguageSelect">
+                            <option value="en">🇺🇸 English</option>
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="ca">🏴󠁥󠁳󠁣󠁴󠁿 Català</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-danger" id="resetDataBtn" data-translate="resetAllData">Reset All Data</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="incomeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-translate="addIncome">Add Income</h2>
+            <form id="incomeForm">
+                <input type="number" id="incomeAmount" data-translate-placeholder="amount" placeholder="Amount (€)" step="0.01" required>
+                <select id="incomeCategory" required>
+                    <option value="" data-translate="selectCategory">Select Category</option>
+                    <option value="salary" data-translate="salary">Salary</option>
+                    <option value="pocket_money" data-translate="pocketMoney">Pocket money</option>
+                    <option value="side_job" data-translate="sideJob">Side job</option>
+                    <option value="gift" data-translate="gift">Gift</option>
+                    <option value="other" data-translate="other">Other</option>
+                </select>
+                <input type="text" id="incomeSource" data-translate-placeholder="sourceDescription" placeholder="Source description" required>
+                <input type="date" id="incomeDate" required>
+                <button type="submit" class="btn btn-success" data-translate="addIncome">Add Income</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-translate="addExpense">Add Expense</h2>
+            <form id="expenseForm">
+                <input type="number" id="expenseAmount" data-translate-placeholder="amount" placeholder="Amount (€)" step="0.01" required>
+                <select id="expenseCategory" required>
+                    <option value="" data-translate="selectCategory">Select Category</option>
+                    <option value="fixed" data-translate="fixed">Fixed (Transport, Subscriptions)</option>
+                    <option value="variable" data-translate="variable">Variable (Food, Clothes, Leisure)</option>
+                    <option value="gasto_hormiga" data-translate="gastoHormiga">Gasto hormiga (Coffee, Snacks)</option>
+                </select>
+                <input type="text" id="expenseDescription" data-translate-placeholder="description" placeholder="Description" required>
+                <input type="date" id="expenseDate" required>
+                <button type="submit" class="btn btn-danger" data-translate="addExpense">Add Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="quizContent">
+                <!-- Quiz content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="groupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="groupModalContent">
+                <!-- Group modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- XP Notification -->
+    <div id="xpNotification" class="xp-notification">
+        <i class="fas fa-star"></i>
+        <span id="xpNotificationText">+10 XP!</span>
+    </div>
+
+    <!-- Custom Notification Modal -->
+    <div id="customNotificationModal" class="modal">
+        <div class="modal-content notification-modal">
+            <div id="notificationIcon" class="notification-icon"></div>
+            <h2 id="notificationTitle"></h2>
+            <p id="notificationMessage"></p>
+            <button id="notificationOkBtn" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Pass environment variables to frontend if available
+        window.ENV = {
+            GROQ_API_KEY: '%GROQ_API_KEY%' // This will be replaced by the server if using one
+        };
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
